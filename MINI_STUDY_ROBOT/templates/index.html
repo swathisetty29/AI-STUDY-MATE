@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">AI-Powered Smart Study Assistant Robot</p>
+                <h1>Focus-aware study monitoring with live posture and distraction insights.</h1>
+                <p class="hero-text">
+                    Run your webcam locally, monitor attention signals in real time, and get gentle reminders
+                    when posture drops, focus drifts, or it is time for a break.
+                </p>
+            </div>
+            <div class="hero-status">
+                <div class="status-pill" id="server-pill">Backend online</div>
+                <div class="runtime-box">
+                    <span>Session State</span>
+                    <strong id="runtime-state">Idle</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="panel control-panel">
+                <div class="panel-header">
+                    <h2>Session Control</h2>
+                    <p>Start or stop the local webcam monitor.</p>
+                </div>
+
+                <label class="field">
+                    <span>Camera Index</span>
+                    <input id="camera-index" type="number" value="0" min="0" step="1">
+                </label>
+
+                <div class="button-row">
+                    <button id="start-button" class="primary-button">Start Monitoring</button>
+                    <button id="stop-button" class="secondary-button">Stop</button>
+                </div>
+
+                <div class="message-box" id="action-message">Ready to start a study session.</div>
+
+                <div class="mini-stats">
+                    <article class="mini-card">
+                        <span>Face</span>
+                        <strong id="face-status">Unknown</strong>
+                    </article>
+                    <article class="mini-card">
+                        <span>Focus</span>
+                        <strong id="focus-status">Unknown</strong>
+                    </article>
+                    <article class="mini-card">
+                        <span>Posture</span>
+                        <strong id="posture-status">Unknown</strong>
+                    </article>
+                    <article class="mini-card">
+                        <span>Break</span>
+                        <strong id="break-status">Unknown</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel stream-panel">
+                <div class="panel-header">
+                    <h2>Live Study View</h2>
+                    <p>Annotated webcam stream from the monitoring pipeline.</p>
+                </div>
+
+                <div class="stream-frame">
+                    <img id="stream-image" alt="Live webcam stream" />
+                    <div class="stream-placeholder" id="stream-placeholder">
+                        Start monitoring to see your live study feed here.
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel analysis-panel">
+                <div class="panel-header">
+                    <h2>Live Analysis</h2>
+                    <p>Latest vision results and alert activity.</p>
+                </div>
+
+                <div class="analysis-grid">
+                    <article class="metric-card">
+                        <span>Distraction Score</span>
+                        <strong id="distraction-score">0.00</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span>Head Offset</span>
+                        <strong id="head-offset-score">0.00</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span>Torso Lean</span>
+                        <strong id="torso-lean-score">0.0°</strong>
+                    </article>
+                    <article class="metric-card">
+                        <span>Shoulder Slope</span>
+                        <strong id="shoulder-slope-score">0.00</strong>
+                    </article>
+                </div>
+
+                <div class="detail-list">
+                    <div class="detail-row">
+                        <span>Posture Reason</span>
+                        <strong id="posture-reason">No analysis yet</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Started At</span>
+                        <strong id="started-at">Not started</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Last Error</span>
+                        <strong id="last-error">None</strong>
+                    </div>
+                    <div class="detail-row alerts-row">
+                        <span>Recent Alerts</span>
+                        <div id="alerts-list" class="alerts-list">
+                            <span class="alert-chip muted">No alerts yet</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
